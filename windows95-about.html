@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos de Windows 95</title>
+    <style>
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+            background: #008080; /* Teal desktop */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* === WINDOWS 95 WINDOW === */
+        .window {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            box-shadow: 
+                inset 1px 1px 0 #dfdfdf,
+                inset -1px -1px 0 #0a0a0a,
+                2px 2px 8px rgba(0, 0, 0, 0.5);
+            width: 420px;
+            user-select: none;
+        }
+
+        /* === TITLE BAR === */
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            padding: 3px 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 22px;
+        }
+
+        .title-bar-text {
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .title-bar-icon {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #ff0000 25%, #00ff00 25%, #00ff00 50%, #0000ff 50%, #0000ff 75%, #ffff00 75%);
+            border-radius: 2px;
+        }
+
+        .title-bar-controls {
+            display: flex;
+            gap: 2px;
+        }
+
+        .title-bar-controls button {
+            width: 16px;
+            height: 14px;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .title-bar-controls button:active {
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+
+        .close-btn {
+            background: #c0c0c0;
+        }
+
+        /* === WINDOW CONTENT === */
+        .window-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* === HEADER SECTION === */
+        .header-section {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            border-bottom: 1px solid #808080;
+            padding-bottom: 12px;
+        }
+
+        .windows-logo {
+            width: 64px;
+            height: 64px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 2px;
+            transform: perspective(200px) rotateY(-5deg);
+        }
+
+        .logo-tile {
+            border-radius: 1px;
+        }
+
+        .tile-red { background: linear-gradient(135deg, #ff0000, #b30000); }
+        .tile-green { background: linear-gradient(135deg, #00ff00, #008000); }
+        .tile-blue { background: linear-gradient(135deg, #0000ff, #000080); }
+        .tile-yellow { background: linear-gradient(135deg, #ffff00, #c0c000); }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-info h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 2px;
+            font-family: Arial, sans-serif;
+        }
+
+        .header-info h1 span {
+            font-size: 14px;
+            vertical-align: super;
+        }
+
+        .version-text {
+            font-size: 11px;
+            color: #000;
+            margin-top: 4px;
+        }
+
+        .copyright-text {
+            font-size: 10px;
+            color: #000;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        /* === SYSTEM INFO SECTION === */
+        .system-info {
+            background: #ffffff;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            padding: 10px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .system-info strong {
+            color: #000080;
+        }
+
+        .freezer-message {
+            background: #ff0000;
+            color: #ffffff;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            border: 2px solid;
+            border-color: #ff8080 #800000 #800000 #ff8080;
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* === USER INFO === */
+        .user-info {
+            font-size: 11px;
+            padding: 8px;
+            border: 1px solid #808080;
+            background: #dfdfdf;
+        }
+
+        /* === BUTTON === */
+        .button-row {
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+        }
+
+        .win95-btn {
+            min-width: 80px;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            cursor: pointer;
+            outline: 1px solid #000;
+            outline-offset: -4px;
+        }
+
+        .win95-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .win95-btn:active {
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+
+        /* === EASTER EGG - FREEZER STYLE === */
+        .freezer-watermark {
+            position: absolute;
+            bottom: 5px;
+            right: 8px;
+            font-size: 8px;
+            color: #808080;
+            font-style: italic;
+        }
+
+        /* === SCAN LINES EFFECT === */
+        .window::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .window {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar-text">
+                <div class="title-bar-icon"></div>
+                À propos de Windows
+            </div>
+            <div class="title-bar-controls">
+                <button class="close-btn">✕</button>
+            </div>
+        </div>
+
+        <!-- Window Content -->
+        <div class="window-body">
+            <!-- Header with Logo -->
+            <div class="header-section">
+                <div class="windows-logo">
+                    <div class="logo-tile tile-red"></div>
+                    <div class="logo-tile tile-green"></div>
+                    <div class="logo-tile tile-blue"></div>
+                    <div class="logo-tile tile-yellow"></div>
+                </div>
+                <div class="header-info">
+                    <h1>Microsoft<span>®</span> Windows 95</h1>
+                    <div class="version-text">Version 4.00.950</div>
+                    <div class="copyright-text">
+                        Copyright © 1981-1995 Microsoft Corp.<br>
+                        Tous droits réservés.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Freezer's Sabotage Message -->
+            <div class="freezer-message">
+                ⚠️ SYSTÈME SABOTÉ PAR FREEZER ⚠️<br>
+                "Tu aurais dû rester sur Namek, Kakarot !"
+            </div>
+
+            <!-- System Info -->
+            <div class="system-info">
+                <strong>Informations système :</strong><br>
+                Processeur : Pentium 75 MHz (SABOTÉ)<br>
+                Mémoire : 16 Mo de RAM (8 Mo gelés)<br>
+                Espace disque : 0 Ko disponibles<br>
+                Mode : Destruction Imminente 🔥
+            </div>
+
+            <!-- User Info -->
+            <div class="user-info">
+                Ce produit est enregistré au nom de :<br>
+                <strong>Son Goku</strong><br>
+                Capsule Corporation - Terre
+            </div>
+
+            <!-- OK Button -->
+            <div class="button-row">
+                <button class="win95-btn">OK</button>
+            </div>
+        </div>
+
+        <span class="freezer-watermark">Freezer Corp. v.1.0</span>
+    </div>
+</body>
+</html>

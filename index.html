@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows – Sabotage Mode (Dragon Ball)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-mode="win95">
+    <!-- ========== ÉCRAN DE DÉMARRAGE ========== -->
+    <div id="click-to-start">
+        <div class="start-prompt">
+            <img src="image/win95_logo.png" alt="Windows" id="prompt-logo">
+            <h1>Windows – Freezer Edition</h1>
+            <p>🐉 Dragon Ball Sabotage Mode 🐉</p>
+            <button id="start-experience-btn">▶ Cliquer pour démarrer</button>
+            <p class="hint">Le clic débloque les sons</p>
+        </div>
+    </div>
+
+    <!-- ========== SWITCH MODE ========== -->
+    <div id="mode-switcher" class="hidden">
+        <button id="btn-win95" class="mode-btn active">95</button>
+        <button id="btn-win98" class="mode-btn">98</button>
+        <button id="btn-winxp" class="mode-btn xp-btn">XP</button>
+        <button id="btn-winvista" class="mode-btn vista-btn">Vista</button>
+        <button id="btn-win7" class="mode-btn win7-btn">7</button>
+        <button id="btn-win8" class="mode-btn win8-btn">8</button>
+        <button id="btn-win10" class="mode-btn win10-btn">10</button>
+        <button id="btn-win11" class="mode-btn win11-btn">11</button>
+    </div>
+
+    <!-- ========== ÉCRAN DE BOOT ========== -->
+    <div id="boot-screen" class="hidden">
+        <div class="boot-content">
+            <img src="image/win95_logo.png" alt="Windows" class="boot-logo" id="boot-logo">
+            <div class="boot-text" id="boot-text">Démarrage de Windows 95...</div>
+            <div class="boot-progress">
+                <div class="boot-progress-bar"></div>
+            </div>
+            <div class="boot-subtext" id="boot-subtext">Freezer Edition™</div>
+        </div>
+    </div>
+
+    <!-- ========== WIN7 HERO LOGO ========== -->
+    <div id="win7-hero" class="hidden">
+        <img src="image/win7_logo.png" alt="Windows 7">
+        <div class="hero-text">Windows 7 – Le Sauveur</div>
+    </div>
+
+    <!-- ========== WIN8 LOCK SCREEN ========== -->
+    <div id="win8-lock" class="hidden">
+        <div class="lock-time" id="lock-time">20:00</div>
+        <div class="lock-date">Mardi 31 décembre</div>
+        <img src="image/win8_logo.png" alt="Windows 8" class="lock-logo">
+        <div class="lock-hint">🔓 Cliquez pour déverrouiller</div>
+    </div>
+
+    <!-- ========== WIN11 HERO ========== -->
+    <div id="win11-hero" class="hidden">
+        <img src="image/win11_logo.png" alt="Windows 11">
+        <div class="hero-text">Windows 11 26H2 – Forme Parfaite</div>
+        <div class="hero-subtext">🔒 Freezer définitivement neutralisé</div>
+    </div>
+
+    <!-- ========== BUREAU WINDOWS ========== -->
+    <div id="desktop" class="hidden">
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-action="mycomputer">
+                <img src="image/icon_pc.png" alt="Poste de travail" id="icon-pc">
+                <span id="icon-pc-label">Poste de travail</span>
+            </div>
+            <div class="desktop-icon" data-action="trash">
+                <img src="image/icon_trash.png" alt="Corbeille" id="icon-trash">
+                <span id="icon-trash-label">Corbeille</span>
+            </div>
+            <div class="desktop-icon" data-action="freezer">
+                <img src="image/icon_freezer.png" alt="Freezer.exe">
+                <span>Freezer.exe</span>
+            </div>
+            <div class="desktop-icon" data-action="repair">
+                <img src="image/icon_repair.png" alt="Kamehameha Repair">
+                <span>Kamehameha Repair</span>
+            </div>
+        </div>
+
+        <div id="goku-character">
+            <img src="image/goku_shocked.png" alt="Goku">
+        </div>
+
+        <div id="dialogue-bubble" class="hidden">
+            <div class="bubble-text"></div>
+        </div>
+
+        <div id="freezer-hidden">
+            <img src="image/freezer_evil.png" alt="Freezer">
+        </div>
+
+        <div id="vista-crash" class="hidden">
+            <div class="crash-box">
+                <div class="crash-icon">❌</div>
+                <div class="crash-text">Windows Vista a cessé de fonctionner</div>
+                <p>Freezer a provoqué une erreur critique.</p>
+                <button class="crash-btn" id="crash-close">Fermer le programme</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== NOTIFICATION WINDOWS 11 ========== -->
+    <div id="win11-notification" class="hidden">
+        <div class="notif-icon">📞</div>
+        <div class="notif-content">
+            <div class="notif-title">Appel entrant</div>
+            <div class="notif-text">Bulma 📲</div>
+        </div>
+    </div>
+
+    <!-- ========== BULMA CHARACTER ========== -->
+    <div id="bulma-character" class="hidden">
+        <img src="image/bulma_call.png" alt="Bulma"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="bulma-placeholder">Bulma</div>
+    </div>
+
+    <div id="bulma-bubble" class="hidden">
+        <div class="bubble-text"></div>
+    </div>
+
+    <!-- ========== FENÊTRE "À PROPOS" ========== -->
+    <div id="about-window" class="window hidden">
+        <div class="window-titlebar" id="window-drag-handle">
+            <div class="titlebar-left">
+                <img src="image/win95_logo.png" alt="" class="titlebar-icon" id="about-titlebar-logo">
+                <span id="about-title">À propos de Windows 95</span>
+            </div>
+            <div class="titlebar-controls">
+                <button class="control-btn" id="close-about">✕</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="about-header">
+                <img src="image/win95_logo.png" alt="" class="win-logo" id="about-logo">
+                <div class="about-info">
+                    <h1 id="about-title-text">Microsoft® Windows 95</h1>
+                    <p class="version" id="about-version">Version 4.00.950 – Freezer Edition</p>
+                    <p class="status-line" id="about-status"></p>
+                    <p class="copyright">Copyright © Microsoft Corp.<br>
+                        <span id="about-hacked" class="hacked">Modifié par Freezer Corp.</span>
+                    </p>
+                </div>
+            </div>
+            <div class="sabotage-banner" id="sabotage-banner">⚠️ SYSTÈME SABOTÉ PAR FREEZER ⚠️</div>
+            <div class="system-info" id="system-info">
+                <p><strong>Informations système :</strong></p>
+                <p id="info-cpu">🖥️ Processeur : Pentium 75 MHz <span class="error">(SABOTÉ)</span></p>
+                <p id="info-ram">💾 Mémoire : 16 Mo RAM <span class="error">(8 Mo gelés)</span></p>
+                <p id="info-extra">📀 Espace : 0 Ko disponibles</p>
+                <p>🔥 Mode : <span id="info-mode" class="error blink">Destruction imminente</span></p>
+            </div>
+            <div class="button-row">
+                <button class="win95-btn" id="ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== POPUP ERREUR ========== -->
+    <div id="error-popup" class="window popup hidden">
+        <div class="window-titlebar error-titlebar">
+            <div class="titlebar-left">
+                <img src="image/icon_warning.png" alt="" class="titlebar-icon">
+                <span>Accès refusé</span>
+            </div>
+            <div class="titlebar-controls">
+                <button class="control-btn" id="close-error">✕</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="popup-body">
+                <img src="image/icon_warning.png" alt="" class="popup-icon">
+                <div>
+                    <p><strong>🚫 Accès refusé par Freezer 😈</strong></p>
+                    <p id="error-message">"Tu croyais pouvoir réparer ça, Kakarot ?"</p>
+                </div>
+            </div>
+            <div class="button-row">
+                <button class="win95-btn" id="error-ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== BARRE DES TÂCHES ========== -->
+    <div id="taskbar" class="hidden">
+        <button id="start-btn">
+            <img src="image/start95.png" alt="Démarrer" id="start-img">
+        </button>
+        <div id="taskbar-programs"></div>
+        <div id="taskbar-tray">
+            <button id="test-sound-btn" title="Test Son">🔊</button>
+            <span id="volume-icon">🔊</span>
+            <span id="clock">--:--</span>
+        </div>
+    </div>
+
+    <!-- ========== MENU DÉMARRER ========== -->
+    <div id="start-menu" class="hidden">
+        <div class="start-menu-sidebar"><span>Windows<strong id="sidebar-version">95</strong></span></div>
+        <ul class="start-menu-items">
+            <li data-action="programs"><img src="image/icon_pc.png" alt=""><span>Programmes</span></li>
+            <li data-action="documents"><img src="image/icon_ok.png" alt=""><span>Documents</span></li>
+            <li class="separator"></li>
+            <li data-action="freezer" class="highlight"><img src="image/icon_freezer.png" alt=""><span>Freezer.exe
+                    💀</span></li>
+            <li class="separator"></li>
+            <li data-action="shutdown" class="shutdown-item"><img src="image/icon_warning.png"
+                    alt=""><span>Arrêter...</span></li>
+        </ul>
+    </div>
+
+    <!-- ========== ÉCRAN D'ARRÊT ========== -->
+    <div id="shutdown-screen" class="hidden">
+        <div class="shutdown-content">
+            <p class="shutdown-text" id="shutdown-text">Arrêt de Windows...</p>
+            <p class="shutdown-warning" id="shutdown-warning">⚠️ FREEZER BLOQUE L'ARRÊT ⚠️</p>
+            <p class="shutdown-hint">(Cliquez pour revenir)</p>
+        </div>
+    </div>
+
+    <!-- ========== FLASH ROUGE VISTA ========== -->
+    <div id="vista-flash" class="hidden"></div>
+
+    <!-- ========== FICHIERS AUDIO ========== -->
+    <audio id="audio-startup-95" src="sfx/windows-95-startup.mp3" preload="auto"></audio>
+    <audio id="audio-ding-95" src="sfx/windows-95-ding.mp3" preload="auto"></audio>
+    <audio id="audio-error-95" src="sfx/windows-95-error.mp3" preload="auto"></audio>
+    <audio id="audio-startup-98" src="sfx/windows-98-startup.mp3" preload="auto"></audio>
+    <audio id="audio-error-98" src="sfx/windows-98-error.mp3" preload="auto"></audio>
+    <audio id="audio-shutdown-98" src="sfx/win98-shutdown.mp3" preload="auto"></audio>
+    <audio id="audio-startup-xp" src="sfx/windows-xp-startup.mp3" preload="auto"></audio>
+    <audio id="audio-ding-xp" src="sfx/windows-xp-ding.mp3" preload="auto"></audio>
+    <audio id="audio-error-xp" src="sfx/windows-xp-error.mp3" preload="auto"></audio>
+    <audio id="audio-shutdown-xp" src="sfx/winxp-shutdown.mp3" preload="auto"></audio>
+    <audio id="audio-startup-vista" src="sfx/windows-vista-startup.mp3" preload="auto"></audio>
+    <audio id="audio-ding-vista" src="sfx/windows-vista-ding.mp3" preload="auto"></audio>
+    <audio id="audio-error-vista" src="sfx/windows-vista-error.mp3" preload="auto"></audio>
+    <audio id="audio-shutdown-vista" src="sfx/windows-vista-shutdown.mp3" preload="auto"></audio>
+    <audio id="audio-startup-8" src="sfx/windows-8-startup.mp3" preload="auto"></audio>
+    <audio id="audio-ding-8" src="sfx/windows-8-ding.mp3" preload="auto"></audio>
+    <audio id="audio-error-8" src="sfx/windows-8-error.mp3" preload="auto"></audio>
+    <audio id="audio-unlock-8" src="sfx/windows-8-unlock.mp3" preload="auto"></audio>
+    <audio id="audio-notif-8" src="sfx/windows-8-notification.mp3" preload="auto"></audio>
+    <audio id="audio-startup-10" src="sfx/windows-10-startup.mp3" preload="auto"></audio>
+    <audio id="audio-ding-10" src="sfx/windows-10-notification.mp3" preload="auto"></audio>
+    <audio id="audio-error-10" src="sfx/windows-10-error.mp3" preload="auto"></audio>
+    <audio id="audio-unlock-10" src="sfx/windows-10-unlock.mp3" preload="auto"></audio>
+    <audio id="audio-startup-11" src="sfx/windows-11-startup.mp3" preload="auto"></audio>
+    <audio id="audio-ding-11" src="sfx/windows-11-notification.mp3" preload="auto"></audio>
+    <audio id="audio-error-11" src="sfx/windows-11-error.mp3" preload="auto"></audio>
+    <audio id="audio-bulma-call" src="sfx/bulma_call.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
